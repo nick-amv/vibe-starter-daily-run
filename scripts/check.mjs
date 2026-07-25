@@ -28,7 +28,7 @@ const read = (p) => (existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), 'ut
 /**
  * Drop html comments.
  * The template keeps its instructions inside comments, and those instructions
- * contain the very words we search for ("data", "rules", "face"). Without this
+ * contain the very words we search for ("data", "rules", "interface"). Without this
  * the gate would go green on an untouched file.
  */
 const stripComments = (md) => (md == null ? null : md.replace(/<!--[\s\S]*?-->/g, ''));
@@ -153,13 +153,13 @@ check(
     const md = stripComments(read('ARCHITECTURE.md'));
     if (!md) return 'no such file';
     // the headings always exist in the template — check for text under them
-    const empty = ['Data', 'Rules', 'Face'].filter((h) => {
+    const empty = ['Data', 'Rules', 'Interface'].filter((h) => {
       const body = section(md, h);
       return !body || body.replace(/[-*\s.]/g, '').length < 20;
     });
     return empty.length ? `layers with no description: ${empty.join(', ')}` : true;
   },
-  'Data -> rules -> face. A file that does not fit in your head does not fit in the context window either.'
+  'Data -> rules -> interface. A file that does not fit in your head does not fit in the context window either.'
 );
 
 // ─── Level 3 · Tests. No updates ship without them. ──────────────────────────

@@ -11,7 +11,7 @@ pay for that in tokens.
 Describe THREE LAYERS. Every project has them:
   - Data   — what is stored and in what shape (game state, score, records)
   - Rules  — the logic and mechanics: who does what, and when
-  - Face   — what the player sees: screens, canvas, panels
+  - Interface — what the player sees: screens, canvas, panels
 
 One line per file: what it is responsible for. Do not retell the code.
 -->
@@ -24,7 +24,7 @@ One line per file: what it is responsible for. Do not retell the code.
 
 <!-- FILL -->
 
-## Face
+## Interface
 
 <!-- FILL -->
 
