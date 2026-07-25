@@ -1,0 +1,66 @@
+name: ship
+
+# Гейт + деплой на GitHub Pages.
+# Пока гейт красный — на Pages ничего не уезжает. Это и есть «техническое
+# принуждение»: не уговоры, а неработающая кнопка.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Гейт
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # нужна вся история, чтобы посчитать коммиты
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Посчитать коммиты
+        run: echo "SCHOOL_COMMIT_COUNT=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
+
+      - name: Установить зависимости
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Тесты
+        id: tests
+        run: |
+          set -o pipefail
+          node --test --test-reporter=tap 2>&1 | tee /tmp/test.log
+          echo "SCHOOL_TEST_COUNT=$(grep -cE '^ok [0-9]+' /tmp/test.log || true)" >> "$GITHUB_ENV"
+
+      - name: Проверка (прицел + память + тесты)
+        run: node scripts/check.mjs
+
+  deploy:
+    name: Деплой на Pages
+    needs: gate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: pages
+        uses: actions/deploy-pages@v4

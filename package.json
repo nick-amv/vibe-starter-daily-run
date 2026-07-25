@@ -1,0 +1,17 @@
+{
+  "name": "daily-run",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Забег дня — скелет школы вайб-кодинга. Один уровень на всех, каждый день новый.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "ship": "npm test && node scripts/check.mjs",
+    "dev": "node --run serve",
+    "serve": "npx --yes serve . -l 5173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
