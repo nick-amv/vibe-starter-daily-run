@@ -1,35 +1,37 @@
-# Карта проекта
+# Project map
 
 <!--
-ЗАПОЛНИ этот файл в модуле «Архитектура и память проекта».
+FILL this in during the "Architecture and project memory" module.
 
-Он нужен двоим: тебе через месяц и ИИ в каждой новой сессии. ИИ не помнит вчера —
-он читает то, что ты ему дал сегодня. Если карты нет, он каждый раз перечитывает
-весь проект, чтобы понять, где что лежит, и ты платишь за это токенами.
+Two readers need it: you in a month, and the AI in every new session. The AI does
+not remember yesterday — it reads whatever you hand it today. With no map it
+re-reads the whole project every time just to work out where things live, and you
+pay for that in tokens.
 
-Опиши ТРИ СЛОЯ. Они есть в любом проекте:
-  - данные   — что хранится и в каком виде (состояние игры, счёт, рекорды)
-  - правила  — логика и механика: кто что делает и когда
-  - лицо     — что видит игрок: экраны, канвас, панели
+Describe THREE LAYERS. Every project has them:
+  - Data   — what is stored and in what shape (game state, score, records)
+  - Rules  — the logic and mechanics: who does what, and when
+  - Face   — what the player sees: screens, canvas, panels
 
-Про каждый файл — одна строка: за что он отвечает. Не пересказывай код.
+One line per file: what it is responsible for. Do not retell the code.
 -->
 
-## Данные
+## Data
 
-<!-- ЗАПОЛНИ -->
+<!-- FILL -->
 
-## Правила
+## Rules
 
-<!-- ЗАПОЛНИ -->
+<!-- FILL -->
 
-## Лицо
+## Face
 
-<!-- ЗАПОЛНИ -->
+<!-- FILL -->
 
-## Кто кому верит
+## Who trusts whom
 
 <!--
-ЗАПОЛНИ, когда доберёшься до сервера. Главное правило: клиент — это чужой компьютер,
-и он врёт. Всё, что пришло из браузера, надо перепроверять на сервере.
+FILL this in once you get to a server. The main rule: the client is someone
+else's computer, and it lies. Anything that arrives from a browser has to be
+re-checked on the server.
 -->

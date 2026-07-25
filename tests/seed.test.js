@@ -1,49 +1,49 @@
 /**
- * Два теста, которые уже есть. Это твой поводок для ИИ: когда попросишь его
- * «добавь фичу», эти тесты покажут за две секунды, не сломал ли он то, что
- * работало. Дописывай свои сюда же.
+ * The two tests that already exist. This is your leash for the AI: when you ask
+ * it to "add a feature", these show you in two seconds whether it broke what was
+ * already working. Add yours here.
  *
- * Запуск:  npm test
+ * Run:  npm test
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeRng, seedFromKey, todayKey, dailyRng } from '../src/seed.js';
 
-test('один и тот же день даёт одну и ту же последовательность', () => {
+test('the same day produces the same sequence', () => {
   const a = makeRng(seedFromKey('2026-07-25'));
   const b = makeRng(seedFromKey('2026-07-25'));
   const first = Array.from({ length: 20 }, () => a());
   const second = Array.from({ length: 20 }, () => b());
-  assert.deepEqual(first, second, 'у двух игроков в один день уровень обязан совпасть');
+  assert.deepEqual(first, second, 'two players on the same day must get the same level');
 });
 
-test('разные дни дают разные последовательности', () => {
+test('different days produce different sequences', () => {
   const a = makeRng(seedFromKey('2026-07-25'))();
   const b = makeRng(seedFromKey('2026-07-26'))();
-  assert.notEqual(a, b, 'иначе завтра будет тот же самый забег');
+  assert.notEqual(a, b, 'otherwise tomorrow is the exact same run');
 });
 
-test('rng.int попадает в границы и включает их', () => {
+test('rng.int stays in range and includes both ends', () => {
   const rng = makeRng(1);
   const seen = new Set();
   for (let i = 0; i < 2000; i++) {
     const v = rng.int(1, 6);
-    assert.ok(Number.isInteger(v), 'должно быть целое');
-    assert.ok(v >= 1 && v <= 6, `вышло за границы: ${v}`);
+    assert.ok(Number.isInteger(v), 'must be an integer');
+    assert.ok(v >= 1 && v <= 6, `out of range: ${v}`);
     seen.add(v);
   }
-  assert.equal(seen.size, 6, 'должны встретиться все шесть значений, включая 1 и 6');
+  assert.equal(seen.size, 6, 'all six values must show up, 1 and 6 included');
 });
 
-test('ключ дня — это дата по UTC, без времени', () => {
+test('the day key is a UTC date with no time in it', () => {
   assert.equal(todayKey(new Date('2026-07-25T23:59:59Z')), '2026-07-25');
   assert.equal(todayKey(new Date('2026-07-26T00:00:01Z')), '2026-07-26');
 });
 
-test('dailyRng работает и не выходит за 0..1', () => {
+test('dailyRng works and never leaves 0..1', () => {
   const rng = dailyRng(new Date('2026-07-25T10:00:00Z'));
   for (let i = 0; i < 500; i++) {
     const v = rng();
-    assert.ok(v >= 0 && v < 1, `значение вне диапазона: ${v}`);
+    assert.ok(v >= 0 && v < 1, `value out of range: ${v}`);
   }
 });

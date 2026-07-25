@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
- * Гейт школы вайб-кодинга.
+ * The gate.
  *
- * Это не линтер и не тесты. Это проверка, что ты сделал то, без чего проект
- * разваливается: написал, что делаешь, и оставил проекту память о себе.
+ * This is not a linter and not a test runner. It checks the things a project
+ * falls apart without: that you wrote down what you are building, and that you
+ * left the project a memory of itself.
  *
- * Пока гейт красный — деплой не поедет и лидерборд не подключится.
- * Никакого ИИ здесь нет: только наличие файлов и разделов в них.
+ * While the gate is red, nothing deploys and the leaderboard stays off.
+ * There is no AI in here — only "does this file exist" and "does this section
+ * have text in it". Read the source, that is not cheating.
  *
- *   node scripts/check.mjs          все уровни
- *   node scripts/check.mjs --level 1   только первый
+ *   node scripts/check.mjs             all levels
+ *   node scripts/check.mjs --level 1   just the first one
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,16 +26,17 @@ const onlyLevel = arg('--level') ? Number(arg('--level')) : null;
 const read = (p) => (existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), 'utf8') : null);
 
 /**
- * Убрать html-комментарии.
- * Инструкции в шаблоне лежат в комментариях и содержат те же слова, что мы ищем
- * («данные», «правила», «лицо») — без этого гейт зеленел бы на пустом файле.
+ * Drop html comments.
+ * The template keeps its instructions inside comments, and those instructions
+ * contain the very words we search for ("data", "rules", "face"). Without this
+ * the gate would go green on an untouched file.
  */
 const stripComments = (md) => (md == null ? null : md.replace(/<!--[\s\S]*?-->/g, ''));
 
-/** Плейсхолдеры из шаблона. Если они на месте — ученик файл не трогал. */
-const PLACEHOLDER = /(<!--\s*ЗАПОЛНИ|\.\.\.|TODO:\s*заполни|ЗАМЕНИ ЭТО)/i;
+/** Leftovers from the template. If these survive, the file was not touched. */
+const PLACEHOLDER = /(<!--\s*FILL|\.\.\.|TODO:\s*fill|REPLACE THIS)/i;
 
-/** Непустая строка списка внутри секции README между заголовком и следующим `## ` */
+/** Body of a `## Heading` section, up to the next `## `. */
 function section(md, heading) {
   if (!md) return null;
   const re = new RegExp(`^##\\s*${heading}\\s*$`, 'im');
@@ -57,88 +60,86 @@ function bullets(text) {
 const checks = [];
 const check = (level, title, fn, why) => checks.push({ level, title, fn, why });
 
-// ─── Уровень 1 · «Прицел» (M1). Без этого не деплоим. ────────────────────────
+// ─── Level 1 · Aim. Nothing deploys without it. ──────────────────────────────
 check(
   1,
-  'README.md существует',
-  () => (read('README.md') ? true : 'файла нет'),
-  'Проект без README — это проект, о котором знаешь только ты, и то месяц.'
+  'README.md exists',
+  () => (read('README.md') ? true : 'no such file'),
+  'A project with no README is a project only you know about, and only for a month.'
 );
 
 check(
   1,
-  'В README есть идея одним предложением',
+  'README states the idea in one sentence',
   () => {
-    const s = section(read('README.md'), 'Что это');
-    if (!s) return 'нет раздела «## Что это»';
+    const s = section(stripComments(read('README.md')), 'What this is');
+    if (!s) return 'no "## What this is" section';
     const line = s.split('\n').find((l) => l.trim() && !PLACEHOLDER.test(l));
-    if (!line) return 'раздел пустой или там остался шаблон';
-    if (line.trim().length < 25) return `слишком коротко (${line.trim().length} символов, нужно от 25)`;
+    if (!line) return 'section is empty, or the template text is still there';
+    if (line.trim().length < 25) return `too short (${line.trim().length} chars, need 25+)`;
     return true;
   },
-  'Не влезло в предложение — значит ты ещё не понял, что делаешь.'
+  'If it does not fit in one sentence, you have not figured out what you are building yet.'
 );
 
 check(
   1,
-  'В README есть DoD: 3–5 проверяемых пунктов',
+  'README has a Definition of Done: 3-5 checkable items',
   () => {
-    const s = section(read('README.md'), 'Готово, когда');
-    if (!s) return 'нет раздела «## Готово, когда»';
+    const s = section(stripComments(read('README.md')), 'Done when');
+    if (!s) return 'no "## Done when" section';
     const items = bullets(s);
-    if (items.length < 3) return `пунктов ${items.length}, нужно 3–5`;
-    if (items.length > 5) return `пунктов ${items.length} — это уже не v1. Вырежи лишнее в «Чего не будет»`;
-    const vague = items.filter((i) => /красив|удобн|хорош|круто|интересн/i.test(i));
-    if (vague.length) return `непроверяемый пункт: «${vague[0]}». Как ты это проверишь?`;
+    if (items.length < 3) return `${items.length} items, need 3-5`;
+    if (items.length > 5) return `${items.length} items — that is not a v1 anymore. Move the rest to "Not in v1"`;
+    const vague = items.filter((i) => /\b(nice|pretty|good|cool|fun|polished|smooth)\b/i.test(i));
+    if (vague.length) return `not checkable: "${vague[0]}". How would you verify that?`;
     return true;
   },
-  'DoD пишется ДО кода. Иначе проект не заканчивается — он надоедает.'
+  'The DoD is written BEFORE the code. Otherwise a project never ends, it just gets boring.'
 );
 
 check(
   1,
-  'В README есть раздел «Чего в v1 не будет»',
+  'README has a "Not in v1" section',
   () => {
-    const s = section(read('README.md'), 'Чего в v1 не будет');
-    if (!s) return 'нет раздела «## Чего в v1 не будет»';
-    const items = bullets(s);
-    if (items.length < 1) return 'раздел пустой — а вырезать всегда есть что';
+    const s = section(stripComments(read('README.md')), 'Not in v1');
+    if (!s) return 'no "## Not in v1" section';
+    if (bullets(s).length < 1) return 'section is empty — and there is always something to cut';
     return true;
   },
-  'Взрослый навык — не добавить, а вырезать. Список отрезанного важнее списка сделанного.'
+  'The grown-up skill is cutting, not adding. The list of what you cut matters more than the list of what you built.'
 );
 
 check(
   1,
-  'В репозитории есть история (5+ коммитов)',
+  'The repo has some history (5+ commits)',
   () => {
-    // в CI глубина клона может быть 1 — тогда проверку пропускаем, её сделает шаг actions/checkout
+    // CI may clone shallow; then this is skipped and the workflow reports it
     const n = Number(process.env.SCHOOL_COMMIT_COUNT || 0);
     if (!n) return 'skip';
-    return n >= 5 ? true : `коммитов ${n}, нужно от 5`;
+    return n >= 5 ? true : `${n} commits, need 5+`;
   },
-  'Коммит — точка сохранения. Кто не коммитит, тот боится просить у ИИ смелое.'
+  'A commit is a save point. People who do not commit are afraid to ask the AI for anything bold.'
 );
 
-// ─── Уровень 2 · «Память проекта» (M2). Без этого не даём лидерборд. ─────────
+// ─── Level 2 · Project memory. No leaderboard without it. ────────────────────
 const MEMORY_FILES = [
-  ['ARCHITECTURE.md', 'карта проекта: где что лежит и кто за что отвечает'],
-  ['RULES.md', 'правила проекта для ИИ: чего не делать'],
-  ['DECISIONS.md', 'что решили и ПОЧЕМУ'],
-  ['TODO.md', 'что делаем прямо сейчас'],
+  ['ARCHITECTURE.md', 'the map: what lives where and what each part is responsible for'],
+  ['RULES.md', 'rules of this project for the AI: what not to do'],
+  ['DECISIONS.md', 'what you decided and WHY'],
+  ['TODO.md', 'what you are doing right now'],
 ];
 
 for (const [file, what] of MEMORY_FILES) {
   check(
     2,
-    `${file} заполнен`,
+    `${file} is filled in`,
     () => {
       const raw = read(file);
-      if (!raw) return 'файла нет';
-      const md = stripComments(raw);
-      const body = md.replace(/^#.*$/gm, '').trim();
-      if (body.length < 80) return `почти пусто (${body.length} символов, нужно от 80)`;
-      if (PLACEHOLDER.test(body)) return 'внутри остался шаблон — замени на своё';
+      if (!raw) return 'no such file';
+      const body = stripComments(raw).replace(/^#.*$/gm, '').trim();
+      if (body.length < 80) return `nearly empty (${body.length} chars, need 80+)`;
+      if (PLACEHOLDER.test(body)) return 'template text is still inside — replace it with yours';
       return true;
     },
     what
@@ -147,75 +148,72 @@ for (const [file, what] of MEMORY_FILES) {
 
 check(
   2,
-  'ARCHITECTURE.md описывает все три слоя',
+  'ARCHITECTURE.md describes all three layers',
   () => {
     const md = stripComments(read('ARCHITECTURE.md'));
-    if (!md) return 'файла нет';
-    // заголовки в шаблоне есть всегда — смотрим, есть ли под ними текст
-    const empty = ['Данные', 'Правила', 'Лицо'].filter((h) => {
+    if (!md) return 'no such file';
+    // the headings always exist in the template — check for text under them
+    const empty = ['Data', 'Rules', 'Face'].filter((h) => {
       const body = section(md, h);
       return !body || body.replace(/[-*\s.]/g, '').length < 20;
     });
-    return empty.length ? `слои без описания: ${empty.join(', ')}` : true;
+    return empty.length ? `layers with no description: ${empty.join(', ')}` : true;
   },
-  'Данные → правила → лицо. Файл, который не влезает в голову, не влезает и в контекст.'
+  'Data -> rules -> face. A file that does not fit in your head does not fit in the context window either.'
 );
 
-// ─── Уровень 3 · «Тесты» (M4). Без этого не выкатываем обновления. ───────────
+// ─── Level 3 · Tests. No updates ship without them. ──────────────────────────
 check(
   3,
-  'Есть хотя бы 2 своих теста',
+  'At least 2 tests of your own',
   () => {
     const n = Number(process.env.SCHOOL_TEST_COUNT || 0);
     if (!n) return 'skip';
-    return n >= 2 ? true : `тестов ${n}, нужно от 2 (к выпускному — 5)`;
+    return n >= 2 ? true : `${n} tests, need 2+ (5 by graduation)`;
   },
-  'Тесты — поводок для ИИ: следующая просьба «добавь фичу» не сломает то, что работало.'
+  'Tests are a leash for the AI: the next "add a feature" will not silently break what already worked.'
 );
 
-// ─── прогон ──────────────────────────────────────────────────────────────────
-const RESET = '[0m', RED = '[31m', GREEN = '[32m', DIM = '[2m', YEL = '[33m';
-const LEVEL_NAME = { 1: 'Прицел — нужен для деплоя', 2: 'Память проекта — нужна для лидерборда', 3: 'Тесты — нужны для обновлений' };
+// ─── run ─────────────────────────────────────────────────────────────────────
+const RESET = '\x1b[0m', RED = '\x1b[31m', GREEN = '\x1b[32m', DIM = '\x1b[2m', YEL = '\x1b[33m';
+const LEVEL_NAME = {
+  1: 'Aim — required to deploy',
+  2: 'Project memory — required for the leaderboard',
+  3: 'Tests — required to ship updates',
+};
 
 let failed = 0, skipped = 0, lastLevel = null;
 
 for (const c of checks) {
   if (onlyLevel && c.level !== onlyLevel) continue;
   if (c.level !== lastLevel) {
-    console.log(`\n${DIM}уровень ${c.level} · ${LEVEL_NAME[c.level]}${RESET}`);
+    console.log(`\n${DIM}level ${c.level} · ${LEVEL_NAME[c.level]}${RESET}`);
     lastLevel = c.level;
   }
   let res;
   try {
     res = c.fn();
   } catch (e) {
-    res = `проверка упала: ${e.message}`;
+    res = `the check itself crashed: ${e.message}`;
   }
   if (res === 'skip') {
     skipped++;
-    console.log(`  ${DIM}—  ${c.title} ${YEL}(пропущено в этом окружении)${RESET}`);
+    console.log(`  ${DIM}--  ${c.title} ${YEL}(skipped in this environment)${RESET}`);
   } else if (res === true) {
     console.log(`  ${GREEN}OK${RESET} ${c.title}`);
   } else {
     failed++;
-    console.log(`  ${RED}НЕТ${RESET} ${c.title}`);
-    console.log(`       ${RED}→ ${res}${RESET}`);
-    console.log(`       ${DIM}${c.why}${RESET}`);
+    console.log(`  ${RED}NO${RESET} ${c.title}`);
+    console.log(`      ${RED}-> ${res}${RESET}`);
+    console.log(`      ${DIM}${c.why}${RESET}`);
   }
 }
 
 console.log();
 if (failed === 0) {
-  console.log(`${GREEN}Гейт зелёный.${RESET} Можно деплоить.${skipped ? ` ${DIM}(${skipped} проверок пропущено)${RESET}` : ''}`);
+  console.log(`${GREEN}Gate is green.${RESET} Ship it.${skipped ? ` ${DIM}(${skipped} checks skipped)${RESET}` : ''}`);
   process.exit(0);
 }
-const plural = (n) => {
-  const t = n % 100, o = n % 10;
-  if (t >= 11 && t <= 14) return 'проверок';
-  if (o === 1) return 'проверка';
-  if (o >= 2 && o <= 4) return 'проверки';
-  return 'проверок';
-};
-console.log(`${RED}Гейт красный: не пройдено ${failed} ${plural(failed)}.${RESET}`);
-console.log(`${DIM}Это не придирка. Каждый пункт — то, обо что спотыкаются все, включая нас.${RESET}`);
+console.log(`${RED}Gate is red: ${failed} ${failed === 1 ? 'check' : 'checks'} did not pass.${RESET}`);
+console.log(`${DIM}This is not nitpicking. Every item is something everyone trips over, us included.${RESET}`);
 process.exit(1);

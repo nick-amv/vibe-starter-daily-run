@@ -1,80 +1,87 @@
-# <!-- ЗАПОЛНИ: название твоей игры -->
+# <!-- FILL: the name of your game -->
 
-## Что это
+## What this is
 
-<!-- ЗАПОЛНИ: одно предложение — что это и для кого. Если не влезло в предложение, ты ещё не понял, что делаешь. -->
+<!-- FILL: one sentence — what it is and who it is for. If it does not fit in one sentence, you have not figured it out yet. -->
 
-## Готово, когда
+## Done when
 
-<!-- ЗАПОЛНИ: 3–5 пунктов, каждый можно ПРОВЕРИТЬ. Не «красиво», а «друг заходит по ссылке с телефона и играет без объяснений». -->
+<!-- FILL: 3-5 items you can actually CHECK. Not "looks nice", but "a friend opens the link on their phone and plays without me explaining anything". -->
 
 - ...
 - ...
 - ...
 
-## Чего в v1 не будет
+## Not in v1
 
-<!-- ЗАПОЛНИ: что ты сознательно вырезал. Этот список важнее списка сделанного — он и есть причина, по которой проект вообще закончится. -->
+<!-- FILL: what you deliberately cut. This list matters more than the list of what you built — it is the reason the project will ever be finished. -->
 
 - ...
 
 ---
 
-<!-- Ниже — инструкция. Её можно не трогать. -->
+<!-- Everything below is instructions. You can leave it as is. -->
 
-## Как запустить у себя
+## Run it locally
 
 ```bash
-npm run serve     # откроется на http://localhost:5173
-npm test          # прогнать тесты
-npm run ship      # тесты + гейт: то же самое, что проверит GitHub
+npm run serve     # opens on http://localhost:5173
+npm test          # run the tests
+npm run ship      # tests + gate: exactly what GitHub will check
 ```
 
-## Что здесь уже работает (и что твоё)
+## What already works, and what is yours
 
-**Твой файл ровно один — `src/game.js`.** Всё остальное — обвязка, которую обычно и бросают
-на полпути:
+**You own exactly one file: `src/game.js`.** Everything else is the plumbing that
+projects usually die on:
 
-| Файл | Что делает |
+| File | What it does |
 |---|---|
-| **`src/game.js`** | **твоя игра. Заглушку надо заменить** |
-| `src/seed.js` | забег дня: у всех сегодня один уровень |
-| `src/main.js` | игровой цикл, таймер, счёт, канвас под ретину |
-| `src/leaderboard.js` | таблица рекордов |
-| `src/telegram.js` | работа внутри Telegram: тема, вибрация, имя игрока |
-| `scripts/check.mjs` | гейт |
-| `.github/workflows/ship.yml` | гейт + деплой на GitHub Pages |
+| **`src/game.js`** | **your game. The stub in there is meant to be replaced** |
+| `src/seed.js` | run of the day: everyone gets the same level today |
+| `src/main.js` | game loop, timer, score, canvas on high-dpi screens |
+| `src/leaderboard.js` | scores |
+| `src/telegram.js` | running inside Telegram: theme, haptics, player name |
+| `scripts/check.mjs` | the gate |
+| `.github/workflows/ship.yml` | gate + deploy to GitHub Pages |
 
-Контракт `game.js` описан прямо в нём, сверху. Читай его, а не угадывай.
+The contract for `game.js` is written at the top of the file itself. Read it instead of guessing.
 
-## Гейт: почему сборка красная
+## The gate: why the build is red
 
-Пока в этом README не заполнены разделы выше, **деплой не поедет**. Это не вредность —
-это единственный способ не начать писать код раньше, чем ты понял, что делаешь.
+Until the sections above are filled in, **nothing deploys**. This is not spite — it is the only
+reliable way to stop yourself from writing code before you know what you are building.
 
-Гейт устроен уровнями:
+The gate has levels:
 
-| Уровень | Что проверяет | Что откроется |
+| Level | Checks | Unlocks |
 |---|---|---|
-| 1 | README: идея, DoD, «чего не будет» | деплой и живая ссылка |
-| 2 | `ARCHITECTURE.md`, `RULES.md`, `DECISIONS.md`, `TODO.md` | таблица рекордов |
-| 3 | минимум 2 своих теста | выкатка обновлений |
+| 1 | README: the idea, the DoD, what you cut | deploy and a live link |
+| 2 | `ARCHITECTURE.md`, `RULES.md`, `DECISIONS.md`, `TODO.md` | the leaderboard |
+| 3 | at least 2 tests of your own | shipping updates |
 
-Проверить локально: `npm run check`. Никакого ИИ там нет — только наличие файлов и разделов,
-так что подглядеть в `scripts/check.mjs` не считается жульничеством, наоборот, полезно.
+Check locally with `npm run check`. There is no AI in it — only whether files and sections exist,
+so reading `scripts/check.mjs` is encouraged rather than forbidden.
 
-> **Да, у самого шаблона сборка красная — так и задумано.** README здесь не заполнен, значит
-> гейт обязан ругаться. Если бы он зеленел на пустом шаблоне, грош ему цена. У тебя он станет
-> зелёным, как только ты заполнишь разделы выше.
+> **Yes, the template's own build is red. On purpose.** This README is not filled in, so the gate
+> has to complain. A gate that goes green on an empty template is worth nothing. Yours turns green
+> the moment you fill the sections in.
 
-## Как выложить в интернет
+## Put it on the internet
 
-1. `Settings → Pages → Source: GitHub Actions` в своём репозитории.
-2. Заполни README, чтобы гейт стал зелёным.
-3. `git push` — и через минуту у тебя есть ссылка, которую можно кинуть в чат.
+1. In your repo: `Settings → Pages → Source: GitHub Actions`.
+2. Fill in the README so the gate goes green.
+3. `git push` — a minute later you have a link you can drop in a chat.
 
-## Правило, которое спасёт тебя раз двадцать
+## The habit that will save you about twenty times
 
-**Коммить до того, как просить ИИ о большом изменении.**
-Не «на всякий случай», а всегда. Откат — это не поражение, это инструмент. Тот, кто не
-коммитит, боится просить смелое — и поэтому делает скучное.
+**Commit before you ask the AI for anything big.**
+Not "just in case" — always. Rolling back is not a defeat, it is a tool. People who do not commit
+are afraid to ask for bold things, and so they build boring ones.
+
+## A note on language
+
+This template is in English on purpose, even though the course is not English-only. You will be
+pasting these files into an AI assistant, and models are noticeably better with English code and
+comments. Your own game, your own README, your own commits — write those in whatever language you
+think in.

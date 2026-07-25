@@ -1,22 +1,23 @@
 /**
- * Таблица рекордов.
+ * Scores.
  *
- * Пока ты на GitHub Pages, сервера у тебя нет — Pages умеет отдавать только
- * файлы. Поэтому здесь рекорды лежат в браузере: они твои и только твои.
+ * While you are on GitHub Pages you have no server — Pages can only hand out
+ * files. So scores live in the browser here: they are yours and only yours.
  *
- * Это временно и это честно написано на экране. Когда захочешь, чтобы рекорды
- * видели все, тебе понадобится настоящий сервер — об этом модуль про сервер.
- * Тогда достаточно будет прописать SCHOOL_API ниже, остальной код не изменится.
+ * That is temporary, and the screen says so honestly. When you want other
+ * people to see the scores, you need a real server — that is what the server
+ * module is about. Then you only fill in SCHOOL_API below; the rest of this
+ * file stays the same.
  *
- * И сразу важное на будущее: счёт, который прислал браузер, ПОДДЕЛЫВАЕТСЯ.
- * Открыл консоль, вызвал submitScore(999999) — и ты чемпион. Поэтому настоящий
- * сервер обязан проверять счёт сам, а не верить на слово. Разбираем в модуле
- * про безопасность.
+ * And one thing to keep in mind for later: a score sent by a browser CAN BE
+ * FAKED. Open the console, call submitScore(999999), and you are the champion.
+ * That is why a real server has to compute the score itself instead of taking
+ * your word for it. The security module goes into this.
  */
 import { todayKey } from './seed.js';
 import { playerName } from './telegram.js';
 
-/** Появится, когда доберёшься до своего сервера. Пока пусто — работает локально. */
+/** Fill this in once you get to your own server. Empty = works locally. */
 const SCHOOL_API = '';
 
 const KEY = 'daily-run:scores';
@@ -39,7 +40,7 @@ export async function submitScore(score) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ day, score }),
     });
-    if (!res.ok) throw new Error(`сервер ответил ${res.status}`);
+    if (!res.ok) throw new Error(`server said ${res.status}`);
     return res.json();
   }
 
@@ -56,7 +57,7 @@ export async function loadBoard() {
   const day = todayKey();
   if (SCHOOL_API) {
     const res = await fetch(`${SCHOOL_API}/scores?day=${encodeURIComponent(day)}`);
-    if (!res.ok) throw new Error(`сервер ответил ${res.status}`);
+    if (!res.ok) throw new Error(`server said ${res.status}`);
     return res.json();
   }
   return localBoard()[day] || [];

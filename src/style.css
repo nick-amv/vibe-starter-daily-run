@@ -1,5 +1,5 @@
-/* Скромный тёмный слой вокруг игры. Внутри Telegram цвета подменяются
-   на тему клиента (см. telegram.js), поэтому всё держится на переменных. */
+/* A quiet dark shell around the game. Inside Telegram the colours are swapped
+   for the client theme (see telegram.js), so everything rides on variables. */
 
 :root {
   --bg: #12151c;

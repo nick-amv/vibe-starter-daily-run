@@ -1,15 +1,15 @@
 /**
- * Обвязка Telegram Mini App.
+ * The Telegram Mini App shell.
  *
- * Одна и та же страница открывается и в обычном браузере, и внутри Telegram.
- * Внутри Telegram доступен объект window.Telegram.WebApp — тема, вибрация, имя
- * игрока. В браузере его нет, и всё должно продолжать работать. Поэтому здесь
- * везде проверки: есть — используем, нет — тихо обходимся.
+ * The same page opens both in a normal browser and inside Telegram. Inside
+ * Telegram there is a window.Telegram.WebApp object — theme, haptics, the
+ * player's name. In a browser there is none, and everything must keep working.
+ * Hence the checks everywhere: use it if it is there, quietly skip if not.
  */
 
 export const tg = typeof window !== 'undefined' ? window.Telegram?.WebApp : undefined;
 
-/** Сказать Telegram, что страница загрузилась, и подтянуть его цвета. */
+/** Tell Telegram the page has loaded, and pick up its colours. */
 export function ready() {
   if (!tg) return;
   tg.ready();
@@ -22,18 +22,18 @@ export function ready() {
   if (t.button_color) root.style.setProperty('--accent', t.button_color);
 }
 
-/** Короткая вибрация. В браузере молча ничего не делает. */
+/** A short buzz. Does nothing in a browser, on purpose. */
 export function haptic(kind = 'light') {
   tg?.HapticFeedback?.impactOccurred?.(kind);
 }
 
-/** Как подписать игрока в таблице рекордов. */
+/** How to label the player on the leaderboard. */
 export function playerName() {
   const u = tg?.initDataUnsafe?.user;
-  if (u) return u.username || u.first_name || 'Игрок';
+  if (u) return u.username || u.first_name || 'Player';
   let n = localStorage.getItem('daily-run:name');
   if (!n) {
-    n = 'Игрок' + Math.floor(Math.random() * 900 + 100);
+    n = 'Player' + Math.floor(Math.random() * 900 + 100);
     localStorage.setItem('daily-run:name', n);
   }
   return n;

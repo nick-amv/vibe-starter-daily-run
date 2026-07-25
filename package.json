@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Забег дня — скелет школы вайб-кодинга. Один уровень на всех, каждый день новый.",
+  "description": "Run of the day — a vibe-coding course starter. One level a day, the same for everyone.",
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.mjs",

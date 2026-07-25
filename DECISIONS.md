@@ -1,22 +1,23 @@
-# Решения
+# Decisions
 
 <!--
-ЗАПОЛНИ по ходу работы. Формат — три строки на решение:
+FILL this in as you go. Three lines per decision:
 
-## Что решил
-Почему: ...
-Что рассматривал ещё: ...
+## What I decided
+Why: ...
+What else I considered: ...
 
-Зачем это нужно: незаписанное решение будет принято заново — и, скорее всего, иначе.
-Через неделю ты сам не вспомнишь, почему сделал так, а ИИ тем более: он предложит
-«улучшить» ровно то, что ты уже сознательно выбрал.
+Why bother: a decision you did not write down will be made again — and probably
+differently. In a week you will not remember why you did it that way, and the AI
+will not either: it will helpfully offer to "improve" the exact thing you already
+chose on purpose.
 
-Пиши сразу, а не «потом». Потом не наступает.
+Write it down immediately, not "later". Later never arrives.
 -->
 
-## Игра одна на всех, уровень зависит от даты
+## The level depends on the date, so everyone plays the same one
 
-Почему: чтобы результат можно было сравнивать — иначе рейтинг ничего не значит.
-Что рассматривал ещё: случайный уровень каждому. Отказался: сравнивать нечего.
+Why: so results can be compared — otherwise a leaderboard means nothing.
+What else I considered: a random level per player. Rejected: there is nothing to compare.
 
-<!-- ЗАПОЛНИ дальше своими -->
+<!-- FILL: keep going with your own -->

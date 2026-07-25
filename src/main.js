@@ -1,8 +1,8 @@
 /**
- * Движок забега. Трогать не нужно — твой файл это `game.js`.
+ * The engine. You do not need to touch this — your file is `game.js`.
  *
- * Что здесь делается: заводится дневной генератор, крутится игровой цикл,
- * считается время, по окончании счёт уходит в таблицу рекордов.
+ * What happens here: the daily generator is created, the game loop runs, the
+ * clock ticks down, and when it hits zero the score goes to the leaderboard.
  */
 import { dailyRng, todayKey } from './seed.js';
 import { createGame, meta } from './game.js';
@@ -21,7 +21,7 @@ let raf = 0;
 let last = 0;
 let running = false;
 
-// ─── канвас под ретину и под любой экран ────────────────────────────────────
+// ─── canvas for high-dpi screens and any window size ─────────────────────────
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const r = canvas.getBoundingClientRect();
@@ -31,10 +31,10 @@ function resize() {
 }
 addEventListener('resize', resize);
 
-// ─── цикл ───────────────────────────────────────────────────────────────────
+// ─── the loop ────────────────────────────────────────────────────────────────
 function frame(t) {
   if (!running) return;
-  const dt = Math.min((t - last) / 1000, 0.1); // клампим, чтобы после сворачивания не прыгнуло
+  const dt = Math.min((t - last) / 1000, 0.1); // clamped, so nothing jumps after the tab was hidden
   last = t;
 
   left -= dt;
@@ -75,18 +75,17 @@ async function finish() {
   haptic('medium');
   $('#panel').hidden = false;
   $('#result').textContent = String(score);
-  $('#again').textContent = 'Ещё раз';
+  $('#again').textContent = 'Play again';
   try {
-    const board = await submitScore(score);
-    renderBoard(board);
-  } catch (e) {
-    $('#board').textContent = 'Рекорды сейчас недоступны — счёт сохранён локально.';
+    renderBoard(await submitScore(score));
+  } catch {
+    $('#board').textContent = 'Scores are unavailable right now — yours was kept locally.';
   }
 }
 
 function renderBoard(board) {
   if (!board?.length) {
-    $('#board').textContent = 'Ты первый сегодня.';
+    $('#board').textContent = 'You are the first one today.';
     return;
   }
   $('#board').innerHTML = board
@@ -98,7 +97,7 @@ function renderBoard(board) {
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-// ─── ввод ───────────────────────────────────────────────────────────────────
+// ─── input ───────────────────────────────────────────────────────────────────
 canvas.addEventListener('pointerdown', (e) => {
   if (!running) return;
   const r = canvas.getBoundingClientRect();
@@ -111,18 +110,20 @@ addEventListener('keydown', (e) => {
 
 $('#again').addEventListener('click', start);
 $('#share').addEventListener('click', () => {
-  const text = `${meta.title} · ${todayKey()} · мой счёт ${score}. Попробуй побить: ${location.href}`;
+  const text = `${meta.title} · ${todayKey()} · I scored ${score}. Beat that: ${location.href}`;
   if (tg?.openTelegramLink) {
-    tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(text)}`);
+    tg.openTelegramLink(
+      `https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(text)}`
+    );
   } else if (navigator.share) {
     navigator.share({ text }).catch(() => {});
   } else {
     navigator.clipboard?.writeText(text);
-    $('#share').textContent = 'Скопировано';
+    $('#share').textContent = 'Copied';
   }
 });
 
-// ─── старт ──────────────────────────────────────────────────────────────────
+// ─── go ──────────────────────────────────────────────────────────────────────
 ready();
 $('#title').textContent = meta.title;
 $('#howto').textContent = meta.howTo;

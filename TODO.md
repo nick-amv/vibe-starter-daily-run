@@ -1,22 +1,22 @@
-# Что делаю прямо сейчас
+# What I am doing right now
 
 <!--
-ЗАПОЛНИ. Один пункт в «сейчас» — не три.
+FILL this in. One item under "Now" — not three.
 
-Этот файл нужен, чтобы говорить ИИ «читай TODO.md и делай вот это» вместо
-«посмотри весь проект и придумай что-нибудь». Узкая задача выходит дешевле и
-точнее широкой. Это контринтуитивно: кажется, что чем больше контекста, тем умнее
-ответ. На деле наоборот.
+This file exists so you can tell the AI "read TODO.md and do this" instead of
+"look at the whole project and come up with something". A narrow task is cheaper
+and more accurate than a wide one. That is counterintuitive: it feels like more
+context should mean a smarter answer. In practice it is the other way round.
 -->
 
-## Сейчас
+## Now
 
-- <!-- ЗАПОЛНИ: одна задача -->
+- <!-- FILL: one task -->
 
-## Дальше
+## Next
 
-- <!-- ЗАПОЛНИ -->
+- <!-- FILL -->
 
-## Сделано
+## Done
 
-- Завёл проект из скелета
+- Created the project from the starter

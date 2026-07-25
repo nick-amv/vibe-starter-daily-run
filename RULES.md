@@ -1,31 +1,31 @@
-# Правила проекта
+# Project rules
 
 <!--
-ЗАПОЛНИ. Это файл для ИИ: что можно, чего нельзя, как здесь принято.
-Без него он будет переизобретать одно и то же по кругу, а ты — каждый раз
-объяснять заново одними и теми же словами.
+FILL this in. This file is for the AI: what is allowed, what is not, how things
+are done here. Without it the assistant will reinvent the same things in circles
+and you will re-explain yourself in the same words every session.
 
-Ниже — заготовка. Оставь то, что тебе подходит, вычеркни лишнее, допиши своё.
+Below is a starting set. Keep what fits, delete what does not, add your own.
 -->
 
-## Как обращаться к коду
+## How to treat the code
 
-- Мой файл — `src/game.js`. Остальное менять только если я прямо попросил.
-- Не переписывай файл целиком, если просят поменять одну вещь.
-- Не добавляй библиотеки без спроса. Проект должен запускаться без сборки.
+- My file is `src/game.js`. Change anything else only if I explicitly asked.
+- Do not rewrite a whole file when I asked to change one thing.
+- Do not add libraries without asking. The project must run without a build step.
 
-## Чего в этом проекте нельзя
+## Not allowed in this project
 
-- **Никакого `Math.random()` в игре.** Только `rng` из `seed.js` — иначе у каждого
-  игрока будет свой уровень и рейтинг развалится.
-- Не трогай `.github/workflows/` и `scripts/check.mjs` — это гейт.
-- Никаких ключей и паролей в коде.
+- **No `Math.random()` in the game.** Only the `rng` from `seed.js` — otherwise every
+  player gets a different level and the leaderboard stops meaning anything.
+- Do not touch `.github/workflows/` or `scripts/check.mjs` — that is the gate.
+- No keys or passwords in the code.
 
-## Как здесь принято
+## How things are done here
 
-- Комментарии по-русски, имена переменных по-английски.
-- Если что-то поменял в механике — поправь тест, а не удаляй его.
+- If you change a mechanic, fix the test instead of deleting it.
+- Small commits with a message that says what changed, not "update".
 
-## Мои решения
+## My decisions
 
-<!-- ЗАПОЛНИ: что уже решено и обсуждению не подлежит. Подробности — в DECISIONS.md -->
+<!-- FILL: what is already decided and not up for debate. Details go in DECISIONS.md -->

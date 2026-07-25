@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Забег дня</title>
-<meta name="description" content="Один уровень на всех, каждый день новый. Сделано в школе вайб-кодинга." />
+<title>Run of the day</title>
+<meta name="description" content="One level a day, the same for everyone. Built in a vibe-coding course." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%234dd6a8'/%3E%3C/svg%3E" />
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="./src/style.css" />
@@ -13,27 +13,27 @@
   <main class="app">
     <header class="top">
       <div class="who">
-        <h1 id="title">Забег дня</h1>
+        <h1 id="title">Run of the day</h1>
         <p id="howto" class="howto"></p>
       </div>
       <div class="hud">
-        <div class="cell"><span class="k">счёт</span><b id="score">0</b></div>
-        <div class="cell"><span class="k">время</span><b id="time">45</b></div>
+        <div class="cell"><span class="k">score</span><b id="score">0</b></div>
+        <div class="cell"><span class="k">time</span><b id="time">45</b></div>
       </div>
     </header>
 
-    <canvas id="stage" aria-label="Игровое поле"></canvas>
+    <canvas id="stage" aria-label="Game field"></canvas>
 
     <section id="panel" class="panel" hidden>
-      <p class="over">Забег окончен</p>
+      <p class="over">Run finished</p>
       <p class="big"><span id="result">0</span></p>
       <div class="row">
-        <button id="again" class="btn">Начать</button>
-        <button id="share" class="btn ghost">Поделиться</button>
+        <button id="again" class="btn">Start</button>
+        <button id="share" class="btn ghost">Share</button>
       </div>
-      <h2 class="bt">Сегодня, <span id="day"></span></h2>
+      <h2 class="bt">Today, <span id="day"></span></h2>
       <ol id="board" class="board"></ol>
-      <p class="note">Рекорды пока хранятся только в твоём браузере — сервера у страницы нет.</p>
+      <p class="note">Scores are stored in your browser only — this page has no server yet.</p>
     </section>
   </main>
   <script type="module" src="./src/main.js"></script>
